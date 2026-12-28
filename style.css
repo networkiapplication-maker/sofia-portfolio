@@ -687,7 +687,16 @@ body.modal-open{overflow:hidden}
 .certificate-image { border-color: rgba(15, 23, 42, .08); }
 
 /* Contact band & footer */
-.contact { background: var(--navy); color: var(--on-navy); --text: #f8fafc; --muted: #a9b7cf; --line: rgba(255, 255, 255, .16); --blue-light: var(--blue-on-navy); }
+.contact { background: var(--navy-deep); color: var(--on-navy); --text: #f8fafc; --muted: #a9b7cf; --line: rgba(255, 255, 255, .16); --blue-light: var(--blue-on-navy); }
+
+/* About — kicker size & alternating tag pills */
+.about .kicker { font-size: 20px; }
+.about .tag-row span:nth-child(1) { background: var(--blue); color: var(--bg-soft); }
+.about .tag-row span:nth-child(2) { color: var(--blue); }
+.about .tag-row span:nth-child(3) { background: var(--blue); color: #ffffff; }
+.about .tag-row span:nth-child(4) { color: var(--blue); }
+.about .tag-row span:nth-child(5) { color: var(--blue); }
+.about .tag-row span:nth-child(6) { background: var(--blue); color: #ffffff; }
 .contact .section-label { color: var(--blue-on-navy); }
 .contact h2 em { color: var(--blue-on-navy); }
 .contact-links a { border-bottom-color: rgba(248, 250, 252, .4); }
