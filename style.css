@@ -126,7 +126,7 @@ body.modal-open{overflow:hidden}
 .certificates-hint{font-size:8px;letter-spacing:.12em;color:var(--muted);white-space:nowrap}
 .certificate-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .certificate-card{display:grid;grid-template-columns:115px 1fr;gap:14px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:17px;background:rgba(8,10,13,.42);color:#fff;text-align:left;cursor:pointer;transition:transform .25s ease,border-color .25s ease,background .25s ease,box-shadow .25s ease}
-.certificate-card:hover,.certificate-card:focus-visible{transform:translateY(-3px);border-color:rgba(96,165,250,.5);background:rgba(37,99,235,.055);box-shadow:0 16px 45px rgba(0,0,0,.28);outline:none}
+.certificate-card:hover,.certificate-card:focus-visible{transform:translateY(-3px);border-color:var(--blue);background:#f8fafc;box-shadow:0 18px 45px rgba(37,99,235,.2);outline:none}.certificate-card:hover .certificate-copy strong,.certificate-card:hover .certificate-copy small,.certificate-card:hover .certificate-copy p,.certificate-card:focus-visible .certificate-copy strong,.certificate-card:focus-visible .certificate-copy small,.certificate-card:focus-visible .certificate-copy p{color:var(--blue)}
 .certificate-card-wide{grid-column:1 / -1;grid-template-columns:180px 1fr}
 .certificate-image{height:94px;border-radius:11px;overflow:hidden;background:#eef0f1;display:block;border:1px solid rgba(255,255,255,.1)}
 .certificate-card-wide .certificate-image{height:130px}
@@ -574,39 +574,263 @@ body.modal-open{overflow:hidden}
 .about .tag-row span:nth-child(6) { background: var(--blue); color: #ffffff; }
 
 /* ============================================================
-   CASE STUDY CARDS — hover / focus: white card, blue type
+   HOVER-INVERT CARDS — the hovered card turns white, its type blue
    ============================================================ */
-.project.clickable {
+.project.clickable,
+.content-featured,
+.reel-card,
+.campaigns-secondary,
+.lead-card,
+.leadership-note,
+.skill-group,
+#tools .tools-category,
+.edu-card,
+.certificate-card,
+.timeline-item,
+.language-list div {
   transition: background-color .35s ease, border-color .35s ease, box-shadow .35s ease;
 }
-.project.clickable .project-body h3,
-.project.clickable .project-body p,
-.project.clickable .project-meta,
-.project.clickable .project-stats span,
-.project.clickable .project-stats b {
-  transition: color .35s ease, border-color .35s ease;
+
+.content-featured *,
+.reel-body *,
+.campaigns-secondary *,
+.lead-card *,
+.leadership-note *,
+.skill-group *,
+#tools .tools-category *,
+.edu-card *,
+.project.clickable .project-body *,
+.timeline-item *,
+.language-list div * {
+  transition: color .3s ease, border-color .3s ease, background-color .3s ease;
 }
+
 .project.clickable:hover,
-.project.clickable:focus-visible {
+.project.clickable:focus-visible,
+.content-featured:hover,
+.reel-card:hover,
+.campaigns-secondary:hover,
+.lead-card:hover,
+.leadership-note:hover,
+#tools .tools-category:hover,
+.edu-card:hover {
   background: #f8fafc;
   border-color: var(--blue);
-  box-shadow: 0 26px 60px rgba(37, 99, 235, .22);
+  box-shadow: 0 22px 55px rgba(37, 99, 235, .2);
 }
+
+/* Case studies */
 .project.clickable:hover .project-body h3,
 .project.clickable:focus-visible .project-body h3,
 .project.clickable:hover .project-body p,
 .project.clickable:focus-visible .project-body p,
 .project.clickable:hover .project-meta,
-.project.clickable:focus-visible .project-meta {
+.project.clickable:focus-visible .project-meta,
+.project.clickable:hover .project-stats span,
+.project.clickable:focus-visible .project-stats span,
+.project.clickable:hover .project-stats b,
+.project.clickable:focus-visible .project-stats b {
   color: var(--blue);
 }
 .project.clickable:hover .project-stats,
 .project.clickable:focus-visible .project-stats {
   border-top-color: rgba(37, 99, 235, .28);
 }
-.project.clickable:hover .project-stats span,
-.project.clickable:focus-visible .project-stats span,
-.project.clickable:hover .project-stats b,
-.project.clickable:focus-visible .project-stats b {
+
+/* 03 Campaigns & content */
+.content-featured:hover .content-featured-copy h3,
+.content-featured:hover .content-featured-copy > p,
+.content-featured:hover .project-meta,
+.content-featured:hover .content-role-grid span,
+.content-featured:hover .content-role-grid strong,
+.content-featured:hover .content-results b,
+.content-featured:hover .content-results span {
   color: var(--blue);
+}
+.content-featured:hover .content-role-grid div {
+  border-top-color: rgba(37, 99, 235, .3);
+}
+
+.reel-card:hover .reel-body h3,
+.reel-card:hover .reel-body p,
+.reel-card:hover .reel-body .project-meta,
+.reel-card:hover .reel-results b,
+.reel-card:hover .reel-results span,
+.reel-card:hover .contribution span,
+.reel-card:hover .contribution strong {
+  color: var(--blue);
+}
+.reel-card:hover .reel-video-wrap {
+  border-bottom-color: rgba(37, 99, 235, .3);
+}
+.reel-card:hover .contribution {
+  border-top-color: rgba(37, 99, 235, .3);
+}
+
+.campaigns-secondary:hover .section-label,
+.campaigns-secondary:hover .campaign-heading h3,
+.campaigns-secondary:hover .campaign-heading p,
+.campaigns-secondary:hover .campaign-pill-row span {
+  color: var(--blue);
+}
+.campaigns-secondary:hover .campaign-pill-row span {
+  border-color: rgba(37, 99, 235, .35);
+}
+
+/* 04 Leadership */
+.lead-card:hover h3,
+.lead-card:hover p,
+.lead-card:hover .project-meta,
+.lead-card:hover .gdg-expand,
+.lead-card:hover .bsa-expand,
+.lead-card:hover .impact-expand,
+.lead-card:hover .gdg-expand span,
+.lead-card:hover .bsa-expand span,
+.lead-card:hover .impact-expand span,
+.lead-card:hover .gdg-expand b,
+.lead-card:hover .bsa-expand b,
+.lead-card:hover .impact-expand b,
+.lead-card:hover .gdg-detail-copy span,
+.lead-card:hover .gdg-detail-copy strong,
+.lead-card:hover .bsa-detail-copy span,
+.lead-card:hover .impact-detail-copy span {
+  color: var(--blue);
+}
+.lead-card:hover .gdg-expand,
+.lead-card:hover .bsa-expand,
+.lead-card:hover .impact-expand,
+.lead-card:hover .gdg-details,
+.lead-card:hover .bsa-details,
+.lead-card:hover .impact-details {
+  border-top-color: rgba(37, 99, 235, .3);
+}
+.lead-card:hover .gdg-expand b,
+.lead-card:hover .bsa-expand b,
+.lead-card:hover .impact-expand b {
+  border-color: rgba(37, 99, 235, .4);
+}
+.lead-card:hover .gdg-feature-media,
+.lead-card:hover .bsa-feature-media,
+.lead-card:hover .impact-feature-media {
+  border-color: rgba(37, 99, 235, .35);
+}
+
+.leadership-note:hover .big-number,
+.leadership-note:hover p {
+  color: var(--blue);
+}
+
+/* 05 Toolkit */
+.skill-group:hover {
+  background: #f8fafc;
+  color: var(--blue);
+  box-shadow: inset 0 0 0 1px rgba(37, 99, 235, .5);
+}
+.skill-group:hover h3,
+.skill-group:hover p,
+.skill-group:hover .skill-index {
+  color: var(--blue);
+}
+
+/* 06 Tools */
+#tools .tools-category:hover h3,
+#tools .tools-category:hover .tools-number,
+#tools .tools-category:hover .tool-name {
+  color: var(--blue);
+}
+#tools .tools-category:hover .tool-icon {
+  background: #ffffff;
+  box-shadow: inset 0 0 0 1px rgba(37, 99, 235, .28);
+}
+
+/* Experience rows */
+.timeline-item:hover {
+  background: #f8fafc;
+  border-color: rgba(37, 99, 235, .25);
+  box-shadow: 0 14px 40px rgba(37, 99, 235, .16);
+}
+.timeline-item:hover .year,
+.timeline-item:hover h3,
+.timeline-item:hover p {
+  color: var(--blue);
+}
+
+/* 07 Education & certificates */
+.edu-card:hover .section-label,
+.edu-card:hover .edu-kicker,
+.edu-card:hover h2,
+.edu-card:hover h2 em,
+.edu-card:hover .edu-school,
+.edu-card:hover .edu-meta-row span,
+.edu-card:hover .edu-meta-row b,
+.edu-card:hover .edu-progress-labels,
+.edu-card:hover .edu-tags span,
+.edu-card:hover .edu-tags span:first-child,
+.edu-card:hover .edu-logo-link span,
+.edu-card:hover .edu-expand,
+.edu-card:hover .edu-expand span,
+.edu-card:hover .edu-expand b,
+.edu-card:hover .certificates-toggle,
+.edu-card:hover .certificates-toggle span,
+.edu-card:hover .certificates-toggle small,
+.edu-card:hover .certificates-toggle em,
+.edu-card:hover .case-modal-label,
+.edu-card:hover .certificates-intro p,
+.edu-card:hover .certificates-hint,
+.edu-card:hover .edu-detail-block span,
+.edu-card:hover .edu-detail-block p,
+.edu-card:hover .certificate-copy strong,
+.edu-card:hover .certificate-copy small,
+.edu-card:hover .certificate-copy p {
+  color: var(--blue);
+}
+.edu-card:hover .edu-logo-link {
+  background: #ffffff;
+  border-color: rgba(37, 99, 235, .3);
+}
+.edu-card:hover .edu-meta-row span {
+  background: #ffffff;
+  border-color: rgba(37, 99, 235, .28);
+}
+.edu-card:hover .edu-progress-line {
+  background: rgba(37, 99, 235, .16);
+}
+.edu-card:hover .edu-tags span {
+  border-color: rgba(37, 99, 235, .32);
+}
+.edu-card:hover .edu-tags span:first-child {
+  background: rgba(37, 99, 235, .1);
+}
+.edu-card:hover .edu-expand b,
+.edu-card:hover .certificates-toggle > b,
+.edu-card:hover .certificates-toggle em {
+  border-color: rgba(37, 99, 235, .35);
+}
+.edu-card:hover .certificates-area,
+.edu-card:hover .certificates-panel,
+.edu-card:hover .edu-details-panel {
+  border-color: rgba(37, 99, 235, .25);
+}
+.edu-card:hover .edu-detail-block {
+  border-bottom-color: rgba(37, 99, 235, .2);
+}
+.edu-card:hover .certificate-card {
+  background: #ffffff;
+  border-color: rgba(37, 99, 235, .28);
+  color: var(--blue);
+}
+
+/* 08 Languages rows */
+.language-list div:hover {
+  background: #f8fafc;
+  border-color: rgba(37, 99, 235, .25);
+}
+.language-list div:hover span,
+.language-list div:hover b {
+  color: var(--blue);
+}
+
+.edu-card:hover .edu-side {
+  background: #ffffff;
+  border-color: rgba(37, 99, 235, .28);
 }
